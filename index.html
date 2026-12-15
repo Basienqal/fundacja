@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="pl" data-ui="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundacja Silesia Marathon – sport, który łączy</title>
+<meta name="description" content="Fundacja Silesia Marathon organizuje Silesia Marathon, Katowice Night Half Marathon i Katowice Night 5K Run oraz aktywnie wspiera dzieci, osoby z niepełnosprawnościami i wolontariuszy.">
+<meta property="og:title" content="Fundacja Silesia Marathon">
+<meta property="og:description" content="Sport, który łączy. Biegi, wolontariat oraz wsparcie i włączanie dzieci, młodzieży i osób z niepełnosprawnościami.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo.png">
+<meta property="og:locale" content="pl_PL">
+<!-- TODO: po podpięciu domeny wpisz adres w canonical i og:url -->
+<!-- <link rel="canonical" href="https://TWOJA-DOMENA.pl/"> -->
+<meta name="theme-color" content="#0B0C10">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Fundacja Silesia Marathon",
+  "description": "Fundacja organizująca Silesia Marathon, Katowice Night Half Marathon i Katowice Night 5K Run oraz projekty wspierające dzieci, osoby z niepełnosprawnościami i wolontariuszy.",
+  "address": { "@type": "PostalAddress", "streetAddress": "Active Park Muchowiec, ul. Francuska 182", "postalCode": "40-507", "addressLocality": "Katowice", "addressCountry": "PL" },
+  "telephone": "+48 662 511 122",
+  "sameAs": ["https://www.facebook.com/SilesiaMarathon", "https://www.instagram.com/silesiamarathon/"]
+}
+</script>
+<style>
+:root {
+  --red: #E30613;
+  --red-bright: #FF2A36;
+  --red-dk: #B3040E;
+  --bg: #0B0C10;
+  --surface: #13151B;
+  --surface-2: #1A1D26;
+  --ink: #121316;
+  --white: #FFFFFF;
+  --text-light: #F4F5F7;
+  --text-dim: #9FA5B2;
+  --muted: #585D69;
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --border-light: rgba(18, 19, 22, 0.12);
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --gutter: clamp(16px, 3vw, 36px);
+  --max: 1280px;
+  --gap: 18px;
+  --r: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-light);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(227, 6, 19, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 28%, rgba(255, 255, 255, 0.04), transparent 36%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 3px; border-radius: 6px; }
+
+.skip {
+  position: absolute; left: -999px; top: 12px;
+  background: var(--red); color: #fff; padding: 10px 18px;
+  border-radius: 999px; z-index: 200; font-weight: 700; text-decoration: none;
+}
+.skip:focus { left: 12px; }
+
+html[data-ui="pl"] [lang="en"],
+html[data-ui="en"] [lang="pl"] { display: none !important; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.96;
+  margin: 0;
+}
+h1 { font-size: clamp(3rem, 6.2vw, 5.4rem); }
+h2 { font-size: clamp(2.1rem, 3.6vw, 2.9rem); }
+h3 { font-size: 1.75rem; }
+p { margin: 0 0 0.9em; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* Eyebrow badge */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 999px; width: fit-content; margin-bottom: 14px;
+}
+.eyebrow::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+}
+.t-dark .eyebrow { background: rgba(227, 6, 19, 0.16); color: #FF6B73; border: 1px solid rgba(227, 6, 19, 0.35); }
+.t-red .eyebrow { background: rgba(0, 0, 0, 0.22); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+.t-light .eyebrow { background: rgba(227, 6, 19, 0.08); color: var(--red-dk); border: 1px solid rgba(227, 6, 19, 0.2); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.03em;
+  text-transform: uppercase; line-height: 1; padding: 14px 24px;
+  text-decoration: none; border: 1.5px solid transparent; border-radius: 999px;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s, box-shadow 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-r {
+  background: linear-gradient(135deg, var(--red-bright), var(--red));
+  color: #fff;
+  box-shadow: 0 8px 24px -6px rgba(227, 6, 19, 0.65);
+}
+.btn-r:hover { box-shadow: 0 12px 28px -4px rgba(227, 6, 19, 0.85); }
+
+.btn-w {
+  background: #fff; color: var(--ink);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35);
+}
+.btn-w:hover { background: #121316; color: #fff; }
+
+.btn-o {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.btn-o:hover { background: #fff; color: var(--ink); border-color: #fff; }
+
+.btn-ob {
+  background: transparent;
+  border-color: rgba(18, 19, 22, 0.25);
+  color: var(--ink);
+}
+.btn-ob:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
+
+/* Floating Glass Header */
+header.top {
+  position: sticky; top: 12px; z-index: 50;
+  max-width: var(--max); margin: 12px auto 0; padding: 0 var(--gutter);
+}
+.top .in {
+  background: rgba(19, 21, 27, 0.78);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 0 14px 0 22px;
+  display: flex; align-items: center; gap: 20px; height: 64px;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+}
+.brand {
+  display: flex; align-items: center; gap: 12px; text-decoration: none;
+  font-family: var(--display); font-weight: 800; font-size: 1.2rem;
+  letter-spacing: 0.04em; text-transform: uppercase; color: #fff; margin-right: auto;
+}
+.brand img { height: 34px; width: auto; display: block; filter: brightness(0) invert(1); }
+.brand .fallback-logo { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: #fff; }
+.brand span.tag {
+  font-size: 0.85rem; color: #FF6B73;
+  border-left: 1px solid rgba(255, 255, 255, 0.2); padding-left: 12px;
+}
+.top nav ul { display: flex; gap: 6px; }
+.top nav a {
+  text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--text-dim);
+  padding: 8px 14px; border-radius: 999px; transition: color 0.2s, background 0.2s;
+}
+.top nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+.lang {
+  display: flex; background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 3px;
+}
+.lang button {
+  all: unset; cursor: pointer; padding: 5px 12px; border-radius: 999px;
+  font-weight: 700; font-size: 0.8rem; color: var(--text-dim); transition: all 0.2s;
+}
+.lang button[aria-pressed="true"] { background: var(--red); color: #fff; box-shadow: 0 2px 10px rgba(227, 6, 19, 0.5); }
+.lang button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .top nav { display: none; }
+  .brand span.tag { display: none !important; }
+}
+
+/* Main Bento Grid */
+main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+
+.t {
+  position: relative; overflow: hidden;
+  border-radius: var(--r);
+  padding: clamp(24px, 3vw, 38px);
+  display: flex; flex-direction: column; min-width: 0;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s, box-shadow 0.35s;
+}
+
+/* Subtle interactive spotlight on hover */
+@media (pointer: fine) {
+  .t::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.07), transparent 45%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .t-light::after {
+    background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(227, 6, 19, 0.06), transparent 45%);
+  }
+  .t:hover::after { opacity: 1; }
+  .t:hover { transform: translateY(-3px); }
+}
+
+.t h2 { margin-bottom: 12px; }
+
+/* Card Themes */
+.t-dark {
+  background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 100%);
+  color: var(--text-light);
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.75);
+}
+.t-red {
+  background: linear-gradient(145deg, #F00A18 0%, #B8040E 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 48px -18px rgba(227, 6, 19, 0.55);
+}
+.t-light {
+  background: #F8F9FB;
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6);
+}
+.t-glass {
+  background: rgba(24, 27, 36, 0.72);
+  backdrop-filter: blur(12px);
+  color: var(--text-light);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kick { font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; letter-spacing: 0.02em; }
+.t-red .kick { color: rgba(255, 255, 255, 0.9); }
+.t-light .kick { color: var(--red-dk); }
+
+/* Hero Intro Tile */
+.t-intro {
+  grid-column: 1 / 8; grid-row: 1 / 3;
+  background:
+    radial-gradient(circle at 92% 14%, rgba(227, 6, 19, 0.28), transparent 48%),
+    linear-gradient(165deg, #1B1E28 0%, #111319 100%);
+}
+.t-intro h1 .y {
+  background: linear-gradient(135deg, #FF4D58 0%, #E30613 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.t-intro .lead {
+  font-size: 1.15rem; line-height: 1.58; color: #E2E5EC;
+  max-width: 50ch; margin: 20px 0 0; position: relative; z-index: 1;
+}
+.t-intro .aim {
+  color: var(--text-dim); font-size: 0.9rem; max-width: 54ch;
+  margin-top: 14px; padding-left: 12px; border-left: 2px solid var(--red);
+  position: relative; z-index: 1;
+}
+.t-intro .btns { position: relative; z-index: 1; }
+
+/* Animated Course SVG */
+.course {
+  position: absolute; right: -16px; top: 24px; width: 54%; max-width: 390px;
+  opacity: 0.95; pointer-events: none;
+}
+.course .road { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 24; stroke-linecap: round; }
+.course .line {
+  fill: none; stroke: url(#routeGrad); stroke-width: 6; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: draw 2.2s 0.25s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.course circle { fill: #151821; stroke: var(--red-bright); stroke-width: 4; }
+.course .finish-pulse {
+  fill: var(--red); opacity: 0.35; transform-origin: 560px 70px;
+  animation: pulse 2.2s infinite ease-out;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pulse { 0% { transform: scale(1); opacity: 0.45; } 100% { transform: scale(2.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .course .line { animation: none; stroke-dashoffset: 0; }
+  .course .finish-pulse { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-top: 28px; padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative; z-index: 1;
+}
+.stats li {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px; padding: 12px 14px;
+}
+.stats b {
+  display: block; font-family: var(--display); font-size: 2rem; font-weight: 800;
+  line-height: 1; color: #fff;
+}
+.stats span { display: block; font-size: 0.8rem; color: var(--text-dim); line-height: 1.35; margin-top: 5px; }
+
+/* Grid Placement */
+.t-wnb { grid-column: 8 / 13; }
+.t-swm { grid-column: 8 / 13; }
+.t-vol { grid-column: 1 / 6; }
+.t-val { grid-column: 6 / 13; }
+.t-ev  { grid-column: 1 / 8; }
+.t-con { grid-column: 8 / 13; }
+
+/* Bullet points */
+.t ul.pts { margin: 8px 0 0; }
+.t ul.pts li { position: relative; padding-left: 18px; margin-bottom: 8px; font-size: 0.96rem; }
+.t ul.pts li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em;
+  width: 7px; height: 7px; border-radius: 50%; background: #fff;
+}
+
+/* Values list */
+.vals li {
+  display: grid; grid-template-columns: minmax(150px, 0.52fr) 1fr; gap: 4px 18px;
+  padding: 11px 0; border-top: 1px solid var(--border-light); align-items: baseline;
+}
+.vals li:first-child { border-top: 2px solid var(--ink); }
+.vals strong {
+  font-family: var(--display); font-size: 1.35rem; font-weight: 800;
+  text-transform: uppercase; color: var(--red-dk); line-height: 1.1;
+}
+.vals span { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.t-val .more { margin-top: 14px; font-size: 0.92rem; }
+.more a {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 700; color: var(--ink); text-decoration: none;
+  border-bottom: 2px solid var(--red); padding-bottom: 2px;
+}
+.more a:hover { color: var(--red-dk); }
+
+/* Events split */
+.evs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 6px; }
+.evs h3 { margin-bottom: 8px; color: #fff; }
+.evs p { color: var(--text-dim); font-size: 0.95rem; }
+.evs > div { display: flex; flex-direction: column; }
+.evs > div + div { border-left: 1px solid rgba(255, 255, 255, 0.12); padding-left: 28px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 0; }
+.chips li {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px; padding: 4px 12px;
+  font-family: var(--display); font-size: 0.98rem; font-weight: 700; letter-spacing: 0.03em; color: #fff;
+}
+.t-ev .btns .btn { padding: 11px 18px; font-size: 1.05rem; }
+
+/* Contact */
+.con dl { margin: 0; }
+.con dt {
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--red-dk); margin-top: 12px; font-size: 0.78rem;
+}
+.con dd { margin: 2px 0 0; font-weight: 500; color: var(--ink); }
+.con dd a { text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.con dd a:hover { color: var(--red-dk); }
+.con small {
+  display: block; margin-top: 16px; padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+  color: var(--muted); font-size: 0.82rem; line-height: 1.45;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1040px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .t-intro, .t-vol, .t-val, .t-ev, .t-con { grid-column: 1 / -1; grid-row: auto; }
+  .t-wnb, .t-swm { grid-column: auto; }
+  .course { width: 42%; opacity: 0.6; }
+}
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+  .t-wnb, .t-swm { grid-column: 1 / -1; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .evs { grid-template-columns: 1fr; }
+  .evs > div + div {
+    border-left: 0; padding-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 22px; padding-top: 22px;
+  }
+  .vals li { grid-template-columns: 1fr; }
+  .course { display: none; }
+}
+
+/* Scroll Reveal */
+.reveal { opacity: 0; transform: translateY(18px); }
+.reveal.is-in { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+/* Footer */
+footer {
+  max-width: var(--max); margin: 8px auto 36px; padding: 20px var(--gutter) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center;
+  color: var(--text-dim); font-size: 0.88rem;
+}
+footer img { height: 28px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.85; }
+footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="pl">Przejdź do treści</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#main" aria-label="Fundacja Silesia Marathon">
+      <img src="logo.png" alt="Silesia Marathon" width="226" height="48" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+      <span class="fallback-logo" style="display:none">SILESIA MARATHON</span>
+      <span class="tag" lang="pl">Fundacja</span>
+      <span class="tag" lang="en">Foundation</span>
+    </a>
+    <nav aria-label="Nawigacja">
+      <ul>
+        <li><a href="#wnb"><span lang="pl">Społeczność</span><span lang="en">Community</span></a></li>
+        <li><a href="#wartosci"><span lang="pl">Wartości</span><span lang="en">Values</span></a></li>
+        <li><a href="#wydarzenia"><span lang="pl">Wydarzenia</span><span lang="en">Events</span></a></li>
+        <li><a href="#kontakt"><span lang="pl">Kontakt</span><span lang="en">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Język / Language">
+      <button type="button" data-set="pl" aria-pressed="true">PL</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="grid">
+
+  <!-- HERO -->
+  <section class="t t-dark t-intro" aria-labelledby="h-intro">
+    <svg class="course" viewBox="0 0 600 440" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FF6B73"/>
+          <stop offset="100%" stop-color="#E30613"/>
+        </linearGradient>
+      </defs>
+      <path class="road" d="M40 380C150 380 130 250 240 250S350 360 440 300S500 130 560 70"/>
+      <path class="line" pathLength="1" d="M40 380C150 380 130 250 240 250S350 360 440 300S500 130 560 70"/>
+      <circle cx="40" cy="380" r="10"/>
+      <circle cx="240" cy="250" r="10"/>
+      <circle cx="440" cy="300" r="10"/>
+      <circle class="finish-pulse" cx="560" cy="70" r="16"/>
+      <circle cx="560" cy="70" r="14" style="fill:#E30613;stroke:#fff;stroke-width:3"/>
+    </svg>
+
+    <span class="eyebrow"><span lang="pl">Katowice • Chorzów • Mysłowice • Siemianowice Śl.</span><span lang="en">Silesia • Poland • AIMS Member</span></span>
+    <h1 id="h-intro">
+      <span lang="pl">Sport, który <span class="y">łączy</span></span>
+      <span lang="en">Sport that <span class="y">connects</span></span>
+    </h1>
+    <p class="lead" lang="pl">Fundacja Silesia Marathon organizuje Silesia Marathon, Katowice Night Half Marathon oraz Katowice Night 5K Run. Aktywnie wspieramy dzieci i młodzież w rozwijaniu sportowych pasji, przełamujemy bariery, włączając osoby z niepełnosprawnościami w życie sportowe, oraz budujemy i kształcimy społeczność wolontariuszy.</p>
+    <p class="lead" lang="en">Fundacja Silesia Marathon organises Silesia Marathon, Katowice Night Half Marathon and Katowice Night 5K Run. We actively support children and youth in developing their passion for sport, break down barriers by including people with disabilities, and build and train a strong community of volunteers.</p>
+    <p class="aim" lang="pl">Cel statutowy: propagowanie, krzewienie i upowszechnianie kultury fizycznej, zdrowia i sportu.</p>
+    <p class="aim" lang="en">Statutory aim: to promote and spread physical culture, health and sport.</p>
+    <div class="btns">
+      <a class="btn btn-r" href="https://events.silesia.run/" rel="noopener"><span lang="pl">Zapisz się na bieg</span><span lang="en">Register for a race</span></a>
+      <a class="btn btn-o" href="#wolontariat"><span lang="pl">Zostań wolontariuszem</span><span lang="en">Become a volunteer</span></a>
+    </div>
+    <ul class="stats">
+      <li><b>6 835</b><span lang="pl">osób na mecie festiwalu w 2025</span><span lang="en">finishers at the 2025 festival</span></li>
+      <li><b>ok. 1 000</b><span lang="pl">dzieci w biegu w 2026</span><span lang="en">children in the 2026 run</span></li>
+      <li><b>1 018</b><span lang="pl">wolontariuszy wspierających biegi</span><span lang="en">volunteers supporting our races</span></li>
+      <li><b>4</b><span lang="pl">miasta na trasie maratonu</span><span lang="en">cities on the marathon course</span></li>
+    </ul>
+  </section>
+
+  <!-- WIĘCEJ NIŻ BIEG -->
+  <section class="t t-red t-wnb reveal" id="wnb" aria-labelledby="h-wnb">
+    <span class="eyebrow">#MoveYourWheels</span>
+    <h2 id="h-wnb">Więcej niż Bieg</h2>
+    <p lang="pl">Biegacze „pożyczają nogi” osobom na wózkach i razem pokonują półmaraton. Bez rywalizacji, z medalem dla każdego.</p>
+    <p lang="en">Runners “lend their legs” to people in wheelchairs and complete the half marathon together. No competition, a medal for everyone.</p>
+    <ul class="pts" lang="pl">
+      <li>Start w 2019 roku: 20 par na trasie.</li>
+      <li>W 2026 osoby z niepełnosprawnościami startują bezpłatnie.</li>
+    </ul>
+    <ul class="pts" lang="en">
+      <li>Launched in 2019 with 20 pairs on the course.</li>
+      <li>In 2026 participants with disabilities run free of charge.</li>
+    </ul>
+    <div class="btns"><a class="btn btn-w" href="https://silesiamarathon.pl/wiecej-niz-bieg-razem-mozemy-wiecej/" rel="noopener"><span lang="pl">Poznaj historie</span><span lang="en">Read the stories</span></a></div>
+  </section>
+
+  <!-- SZYBCIEJ WYŻEJ MOCNIEJ -->
+  <section class="t t-light t-swm reveal" id="swm" aria-labelledby="h-swm">
+    <span class="eyebrow"><span lang="pl">Dzieci</span><span lang="en">Youth Sports</span></span>
+    <h2 id="h-swm">Szybciej, Wyżej, Mocniej!</h2>
+    <p class="kick" lang="pl">Bieg dla uczniów szkół podstawowych</p>
+    <p class="kick" lang="en">A run for primary-school pupils</p>
+    <p lang="pl">Piątek przed festiwalem biegowym należy do dzieci. W 2026 około 1000 uczniów z siedmiu miast pobiegło 1200 metrów na Stadionie Śląskim.</p>
+    <p lang="en">The Friday before the running festival belongs to children. In 2026 around 1,000 pupils from seven cities ran 1,200 metres at the Silesian Stadium.</p>
+    <div class="btns"><a class="btn btn-ob" href="https://silesiamarathon.pl/szybciej-wyzej-mocniej-okolo-tysiac-mlodych-biegaczy-na-stadionie-slaskim/" rel="noopener"><span lang="pl">Zobacz relację</span><span lang="en">See the report</span></a></div>
+  </section>
+
+  <!-- WOLONTARIAT -->
+  <section class="t t-glass t-vol reveal" id="wolontariat" aria-labelledby="h-vol">
+    <span class="eyebrow"><span lang="pl">Wspólnota</span><span lang="en">Community</span></span>
+    <h2 id="h-vol"><span lang="pl">Wolontariat</span><span lang="en">Volunteering</span></h2>
+    <p style="color:var(--text-dim)" lang="pl">Każdy nasz bieg tworzy zespół ponad 1 018 wolontariuszy. Opiekuje się nimi własny zespół koordynatorów fundacji, a rozwój wolontariatu sportowego jest zapisany w naszym statucie.</p>
+    <p style="color:var(--text-dim)" lang="en">Every race we organise is made possible by over 1,018 volunteers. They are looked after by the foundation's own team of coordinators, and developing sports volunteering is written into our statute.</p>
+    <div class="btns"><a class="btn btn-r" href="https://silesiamarathon.pl/wolontariat/" rel="noopener"><span lang="pl">Zostań wolontariuszem</span><span lang="en">Become a volunteer</span></a></div>
+  </section>
+
+  <!-- WARTOŚCI -->
+  <section class="t t-light t-val reveal" id="wartosci" aria-labelledby="h-val">
+    <span class="eyebrow"><span lang="pl">Fundamenty</span><span lang="en">Core Principles</span></span>
+    <h2 id="h-val"><span lang="pl">Nasze wartości</span><span lang="en">Our values</span></h2>
+    <ul class="vals">
+      <li><strong lang="pl">Sport dla każdego</strong><strong lang="en">Sport for everyone</strong><span lang="pl">dzieci, amatorzy, zawodowcy i osoby na wózkach</span><span lang="en">children, amateurs, elite athletes and wheelchair users</span></li>
+      <li><strong lang="pl">Zdrowie</strong><strong lang="en">Health</strong><span lang="pl">zdrowy tryb życia i regularne badania</span><span lang="en">a healthy lifestyle and regular check-ups</span></li>
+      <li><strong lang="pl">Włączanie</strong><strong lang="en">Inclusion</strong><span lang="pl">działania na rzecz osób z niepełnosprawnościami</span><span lang="en">work for people with disabilities</span></li>
+      <li><strong lang="pl">Wspólnota i wolontariat</strong><strong lang="en">Community and volunteering</strong><span lang="pl">współpraca z nauką, kulturą, sportem, szkołami i klubami</span><span lang="en">cooperation with science, culture, sport, schools and clubs</span></li>
+      <li><strong lang="pl">Młodzi</strong><strong lang="en">Young people</strong><span lang="pl">zajęcia i zawody dla dzieci i młodzieży</span><span lang="en">classes and competitions for children and youth</span></li>
+      <li><strong lang="pl">Bezpieczeństwo</strong><strong lang="en">Safety</strong><span lang="pl">atestowane trasy i ochrona dzieci i młodzieży</span><span lang="en">certified courses and child protection</span></li>
+    </ul>
+    <p class="more"><a href="https://silesiamarathon.pl/wp-content/uploads/2025/05/Polityka-Ochrony-Dzieci-i-Mlodziezy-Silesia-Marathon.pdf" rel="noopener"><span lang="pl">Polityka ochrony dzieci i młodzieży (PDF) ↗</span><span lang="en">Child protection policy (PDF, Polish) ↗</span></a></p>
+  </section>
+
+  <!-- WYDARZENIA -->
+  <section class="t t-dark t-ev reveal" id="wydarzenia" aria-labelledby="h-ev">
+    <span class="eyebrow"><span lang="pl">Sezon 2027</span><span lang="en">2027 Season</span></span>
+    <h2 id="h-ev"><span lang="pl">Nasze wydarzenia</span><span lang="en">Our events</span></h2>
+    <div class="evs">
+      <div>
+        <h3>Silesia Marathon</h3>
+        <p lang="pl">Festiwal Biegowy z metą na bieżni Stadionu Śląskiego. Zapisy na 2027 trwają.</p>
+        <p lang="en">A running festival finishing on the track of the Silesian Stadium. Registration for 2027 is open.</p>
+        <ul class="chips" aria-label="Dystanse"><li>42,195 km</li><li>50 km</li><li>21,097 km</li><li>10K</li><li>5K</li></ul>
+        <div class="btns"><a class="btn btn-r" href="https://events.silesia.run/" rel="noopener"><span lang="pl">Zapisz się</span><span lang="en">Register</span></a><a class="btn btn-o" href="https://silesiamarathon.pl" rel="noopener">silesiamarathon.pl</a></div>
+      </div>
+      <div>
+        <h3>Katowice Night Half Marathon &amp; 5K Run</h3>
+        <p lang="pl">Nocny półmaraton oraz bieg na 5 km w stolicy województwa. Zapisy na 2027 są otwarte.</p>
+        <p lang="en">Night half marathon and 5K run in the regional capital. Registration for 2027 is open.</p>
+        <ul class="chips" aria-label="Dystanse"><li>21,097 km</li><li>5K</li></ul>
+        <div class="btns"><a class="btn btn-r" href="https://events.silesia.run/katonighthalfmarathon" rel="noopener"><span lang="pl">Zapisz się</span><span lang="en">Register</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="t t-light t-con con reveal" id="kontakt" aria-labelledby="h-con">
+    <span class="eyebrow"><span lang="pl">Dane formalne</span><span lang="en">Official Info</span></span>
+    <h2 id="h-con"><span lang="pl">Kontakt</span><span lang="en">Contact</span></h2>
+    <dl>
+      <dt lang="pl">Siedziba i biuro fundacji</dt><dt lang="en">Registered office &amp; foundation office</dt>
+      <dd>Active Park Muchowiec, ul. Francuska 182, 40-507 Katowice</dd>
+      <dt lang="pl">Telefon</dt><dt lang="en">Phone</dt>
+      <dd><a href="tel:+48662511122">+48 662 511 122</a></dd>
+      <dt lang="pl">Godziny otwarcia</dt><dt lang="en">Opening hours</dt>
+      <dd lang="pl">pon. 9:00–16:00, wt.–czw. 9:00–15:00</dd>
+      <dd lang="en">Mon 9:00–16:00, Tue–Thu 9:00–15:00</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn btn-r" href="https://silesiamarathon.pl/formularz-kontaktowy/" rel="noopener"><span lang="pl">Formularz kontaktowy</span><span lang="en">Contact form</span></a>
+      <a class="btn btn-ob" href="https://www.facebook.com/SilesiaMarathon" rel="noopener">Facebook</a>
+      <a class="btn btn-ob" href="https://www.instagram.com/silesiamarathon/" rel="noopener">Instagram</a>
+    </div>
+    <small>KRS 0001122701 • NIP 627 279 38 16 • REGON 529436251</small>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <img src="logo.png" alt="Silesia Marathon" width="141" height="30" onerror="this.style.display='none'">
+  <p lang="pl">© <span class="yr">2026</span> Fundacja Silesia Marathon. Partnerzy i patroni: Ministerstwo Sportu i Turystyki, Województwo Śląskie, Miasto Katowice, AWF Katowice, Superauto.pl Stadion Śląski, Miasto Chorzów, Miasto Mysłowice, Miasto Siemianowice Śląskie. Członek AIMS.</p>
+  <p lang="en">© <span class="yr">2026</span> Fundacja Silesia Marathon. Partners and patrons: Ministry of Sport and Tourism, Silesian Voivodeship, City of Katowice, AWF Katowice, Superauto.pl Silesian Stadium, City of Chorzów, City of Mysłowice, City of Siemianowice Śląskie. Member of AIMS.</p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  function setLang(l) {
+    root.setAttribute('data-ui', l);
+    root.setAttribute('lang', l);
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l));
+    });
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var start = (q === 'pl' || q === 'en') ? q : (saved || ((navigator.language || 'pl').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en'));
+  setLang(start);
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+  });
+
+  document.querySelectorAll('.yr').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+
+  // Lekki efekt reflektora (Spotlight) na kartach bez obciążania CPU
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.t').forEach(function (card) {
+      var ticking = false;
+      card.addEventListener('mousemove', function (e) {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          ticking = false;
+        });
+      }, { passive: true });
+    });
+  }
+
+  // Płynne odsłanianie sekcji przy przewijaniu (IntersectionObserver)
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+  }
+})();
+</script>
+</body>
+</html>
