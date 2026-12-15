@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fundacja Silesia Marathon – sport, który łączy</title>
-<meta name="description" content="Fundacja Silesia Marathon organizuje Silesia Marathon, Katowice Night Half Marathon i Katowice Night 5K RUN oraz aktywnie wspiera dzieci, osoby z niepełnosprawnościami i wolontariuszy.">
+<meta name="description" content="Fundacja Silesia Marathon organizuje Silesia Marathon (w tym Silesia 5 K RUN i Silesia 10 K RUN), Katowice Night Half Marathon i Katowice Night 5 K RUN oraz aktywnie wspiera dzieci, osoby z niepełnosprawnościami i wolontariuszy.">
 <meta property="og:title" content="Fundacja Silesia Marathon">
 <meta property="og:description" content="Sport, który łączy. Biegi, wolontariat oraz wsparcie i włączanie dzieci, młodzieży i osób z niepełnosprawnościami.">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
   "@context": "https://schema.org",
   "@type": "NGO",
   "name": "Fundacja Silesia Marathon",
-  "description": "Fundacja organizująca Silesia Marathon, Katowice Night Half Marathon i Katowice Night 5K RUN oraz projekty wspierające dzieci, osoby z niepełnosprawnościami i wolontariuszy.",
+  "description": "Fundacja organizująca Silesia Marathon (w tym Silesia 5 K RUN i Silesia 10 K RUN), Katowice Night Half Marathon i Katowice Night 5 K RUN oraz projekty wspierające dzieci, osoby z niepełnosprawnościami i wolontariuszy.",
   "address": { "@type": "PostalAddress", "streetAddress": "Active Park Muchowiec, ul. Francuska 182", "postalCode": "40-507", "addressLocality": "Katowice", "addressCountry": "PL" },
   "telephone": "+48 662 511 122",
   "sameAs": ["https://www.facebook.com/SilesiaMarathon", "https://www.instagram.com/silesiamarathon/"]
@@ -354,22 +354,34 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
 }
 .more a:hover { color: var(--red-dk); }
 
-/* Events split */
-.evs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 6px; }
-.evs h3 { margin-bottom: 8px; color: #fff; }
-.evs p { color: var(--text-dim); font-size: 0.95rem; }
-.evs > div { display: flex; flex-direction: column; }
-.evs > div + div { border-left: 1px solid rgba(255, 255, 255, 0.12); padding-left: 28px; }
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 0; }
+/* Events stacked horizontal tiles */
+.evs { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 8px; }
+.ev-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 18px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s, background 0.25s;
+}
+.ev-card:hover {
+  border-color: rgba(227, 6, 19, 0.45);
+  background: rgba(255, 255, 255, 0.055);
+}
+.ev-card h3 { margin-bottom: 8px; color: #fff; }
+.ev-card p { color: var(--text-dim); font-size: 0.95rem; max-width: 64ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 0; }
 .chips li {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px; padding: 4px 12px;
-  font-family: var(--display); font-size: 0.98rem; font-weight: 700; letter-spacing: 0.03em; color: #fff;
+  font-family: var(--display); font-size: 0.96rem; font-weight: 700; letter-spacing: 0.03em; color: #fff;
 }
+.ev-card .btns { padding-top: 16px; }
 .t-ev .btns .btn { padding: 11px 18px; font-size: 1.05rem; }
 
-/* Contact */
+/* Contact & Documents */
 .con dl { margin: 0; }
 .con dt {
   font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
@@ -378,6 +390,45 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
 .con dd { margin: 2px 0 0; font-weight: 500; color: var(--ink); }
 .con dd a { text-decoration: none; font-weight: 700; font-size: 1.1rem; }
 .con dd a:hover { color: var(--red-dk); }
+
+.docs {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+.docs-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--red-dk);
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+}
+.doc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.doc-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: rgba(18, 19, 22, 0.04);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.doc-links a:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
 .con small {
   display: block; margin-top: 16px; padding-top: 12px;
   border-top: 1px solid var(--border-light);
@@ -395,12 +446,6 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
   .grid { grid-template-columns: 1fr; }
   .t-wnb, .t-swm { grid-column: 1 / -1; }
   .stats { grid-template-columns: 1fr 1fr; }
-  .evs { grid-template-columns: 1fr; }
-  .evs > div + div {
-    border-left: 0; padding-left: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    margin-top: 22px; padding-top: 22px;
-  }
   .vals li { grid-template-columns: 1fr; }
   .course { display: none; }
 }
@@ -473,8 +518,8 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
       <span lang="pl">Sport, który <span class="y">łączy</span></span>
       <span lang="en">Sport that <span class="y">connects</span></span>
     </h1>
-    <p class="lead" lang="pl">Fundacja Silesia Marathon organizuje Silesia Marathon, Katowice Night Half Marathon oraz Katowice Night 5K RUN. Aktywnie wspieramy dzieci i młodzież w rozwijaniu sportowych pasji, przełamujemy bariery, włączając osoby z niepełnosprawnościami w życie sportowe, oraz budujemy społeczność wolontariuszy.</p>
-    <p class="lead" lang="en">Fundacja Silesia Marathon organises Silesia Marathon, Katowice Night Half Marathon and Katowice Night 5K RUN. We actively support children and youth in developing their passion for sport, break down barriers by including people with disabilities, and build a strong community of volunteers.</p>
+    <p class="lead" lang="pl">Fundacja Silesia Marathon organizuje Silesia Marathon (w tym Silesia 5 K RUN i Silesia 10 K RUN), Katowice Night Half Marathon oraz Katowice Night 5 K RUN. Aktywnie wspieramy dzieci i młodzież w rozwijaniu sportowych pasji, przełamujemy bariery, włączając osoby z niepełnosprawnościami w życie sportowe, oraz budujemy i kształcimy społeczność wolontariuszy.</p>
+    <p class="lead" lang="en">Fundacja Silesia Marathon organises Silesia Marathon (including Silesia 5 K RUN and Silesia 10 K RUN), Katowice Night Half Marathon and Katowice Night 5 K RUN. We actively support children and youth in developing their passion for sport, break down barriers by including people with disabilities, and build and train a strong community of volunteers.</p>
     <p class="aim" lang="pl">Cel statutowy: propagowanie, krzewienie i upowszechnianie kultury fizycznej, zdrowia i sportu.</p>
     <p class="aim" lang="en">Statutory aim: to promote and spread physical culture, health and sport.</p>
     <div class="btns">
@@ -508,7 +553,7 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
 
   <!-- SZYBCIEJ WYŻEJ MOCNIEJ -->
   <section class="t t-light t-swm reveal" id="swm" aria-labelledby="h-swm">
-    <span class="eyebrow"><span lang="pl">Dzieci</span><span lang="en">Youth Sports</span></span>
+    <span class="eyebrow"><span lang="pl">Młode pokolenie</span><span lang="en">Youth Sports</span></span>
     <h2 id="h-swm">Szybciej, Wyżej, Mocniej!</h2>
     <p class="kick" lang="pl">Bieg dla uczniów szkół podstawowych</p>
     <p class="kick" lang="en">A run for primary-school pupils</p>
@@ -521,8 +566,8 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
   <section class="t t-glass t-vol reveal" id="wolontariat" aria-labelledby="h-vol">
     <span class="eyebrow"><span lang="pl">Wspólnota</span><span lang="en">Community</span></span>
     <h2 id="h-vol"><span lang="pl">Wolontariat</span><span lang="en">Volunteering</span></h2>
-    <p style="color:var(--text-dim)" lang="pl">Każdy nasz bieg tworzy zespół ponad 1 018 wolontariuszy. Opiekuje się nimi własny zespół koordynatorów fundacji, a rozwój wolontariatu sportowego jest zapisany w naszym statucie.</p>
-    <p style="color:var(--text-dim)" lang="en">Every race we organise is made possible by over 1,018 volunteers. They are looked after by the foundation's own team of coordinators, and developing sports volunteering is written into our statute.</p>
+    <p style="color:var(--text-dim)" lang="pl">Każdy nasz bieg tworzą wolontariusze. Opiekuje się nimi własny zespół koordynatorów fundacji, a rozwój wolontariatu sportowego jest zapisany w naszym statucie.</p>
+    <p style="color:var(--text-dim)" lang="en">Volunteers make every one of our races. They are looked after by the foundation's own team of coordinators, and developing sports volunteering is written into our statute.</p>
     <div class="btns"><a class="btn btn-r" href="https://silesiamarathon.pl/wolontariat/" rel="noopener"><span lang="pl">Zostań wolontariuszem</span><span lang="en">Become a volunteer</span></a></div>
   </section>
 
@@ -531,39 +576,57 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
     <span class="eyebrow"><span lang="pl">Fundamenty</span><span lang="en">Core Principles</span></span>
     <h2 id="h-val"><span lang="pl">Nasze wartości</span><span lang="en">Our values</span></h2>
     <ul class="vals">
-      <li><strong lang="pl">Sport dla każdego</strong><strong lang="en">Sport for everyone</strong><span lang="pl">dzieci, amatorzy, zawodowcy i osoby na wózkach</span><span lang="en">children, amateurs, elite athletes and wheelchair users</span></li>
+      <li><strong lang="pl">Sport dla każdego</strong><strong lang="en">Sport for everyone</strong><span lang="pl">dzieci, amatorzy, zawodowcy i seniorzy</span><span lang="en">children, amateurs, elite athletes and seniors</span></li>
       <li><strong lang="pl">Zdrowie</strong><strong lang="en">Health</strong><span lang="pl">zdrowy tryb życia i regularne badania</span><span lang="en">a healthy lifestyle and regular check-ups</span></li>
       <li><strong lang="pl">Włączanie</strong><strong lang="en">Inclusion</strong><span lang="pl">działania na rzecz osób z niepełnosprawnościami</span><span lang="en">work for people with disabilities</span></li>
-      <li><strong lang="pl">Wspólnota i wolontariat</strong><strong lang="en">Community and volunteering</strong><span lang="pl">współpraca z nauką, kulturą, sportem, szkołami i klubami</span><span lang="en">cooperation with science, culture, sport, schools and clubs</span></li>
+      <li><strong lang="pl">Wspólnota i wolontariat</strong><strong lang="en">Community and volunteering</strong><span lang="pl">współpraca z nauką, kulturą, sportem, szkołami, uczelniami i klubami</span><span lang="en">cooperation with science, culture, sport, schools, universities and clubs</span></li>
       <li><strong lang="pl">Młodzi</strong><strong lang="en">Young people</strong><span lang="pl">zajęcia i zawody dla dzieci i młodzieży</span><span lang="en">classes and competitions for children and youth</span></li>
       <li><strong lang="pl">Bezpieczeństwo</strong><strong lang="en">Safety</strong><span lang="pl">atestowane trasy i ochrona dzieci i młodzieży</span><span lang="en">certified courses and child protection</span></li>
     </ul>
-    <p class="more"><a href="https://silesiamarathon.pl/wp-content/uploads/2025/05/Polityka-Ochrony-Dzieci-i-Mlodziezy-Silesia-Marathon.pdf" rel="noopener"><span lang="pl">Polityka ochrony dzieci i młodzieży (PDF) ↗</span><span lang="en">Child protection policy (PDF, Polish) ↗</span></a></p>
+    <p class="more"><a href="https://silesiamarathon.pl/wp-content/uploads/2025/05/Polityka-Ochrony-Dzieci-i-Mlodziezy-Silesia-Marathon.pdf" target="_blank" rel="noopener"><span lang="pl">Polityka ochrony dzieci i młodzieży (PDF) ↗</span><span lang="en">Child protection policy (PDF, Polish) ↗</span></a></p>
   </section>
 
-  <!-- WYDARZENIA -->
+  <!-- WYDARZENIA (2 POZIOME KAFELKI) -->
   <section class="t t-dark t-ev reveal" id="wydarzenia" aria-labelledby="h-ev">
     <span class="eyebrow"><span lang="pl">Sezon 2027</span><span lang="en">2027 Season</span></span>
     <h2 id="h-ev"><span lang="pl">Nasze wydarzenia</span><span lang="en">Our events</span></h2>
     <div class="evs">
-      <div>
+      <!-- Kafelek poziomy 1 -->
+      <article class="ev-card">
         <h3>Silesia Marathon</h3>
-        <p lang="pl">Festiwal Biegowy z metą na bieżni Stadionu Śląskiego. Zapisy na 2027 trwają.</p>
-        <p lang="en">A running festival finishing on the track of the Silesian Stadium. Registration for 2027 is open.</p>
-        <ul class="chips" aria-label="Dystanse"><li>42,195 km</li><li>50 km</li><li>21,097 km</li><li>10K</li><li>5K</li></ul>
-        <div class="btns"><a class="btn btn-r" href="https://events.silesia.run/" rel="noopener"><span lang="pl">Zapisz się</span><span lang="en">Register</span></a><a class="btn btn-o" href="https://silesiamarathon.pl" rel="noopener">silesiamarathon.pl</a></div>
-      </div>
-      <div>
-        <h3>Katowice Night Half Marathon &amp; 5K Run</h3>
-        <p lang="pl">Nocny półmaraton oraz bieg na 5 km w stolicy województwa. Zapisy na 2027 są otwarte.</p>
-        <p lang="en">Night half marathon and 5K run in the regional capital. Registration for 2027 is open.</p>
-        <ul class="chips" aria-label="Dystanse"><li>21,097 km</li><li>5K</li></ul>
-        <div class="btns"><a class="btn btn-r" href="https://events.silesia.run/katonighthalfmarathon" rel="noopener"><span lang="pl">Zapisz się</span><span lang="en">Register</span></a></div>
-      </div>
+        <p lang="pl">Festiwal Biegowy z metą na bieżni Stadionu Śląskiego – w ramach wydarzenia odbywają się m.in. Silesia 5 K RUN oraz Silesia 10 K RUN. Zapisy na 2027 trwają.</p>
+        <p lang="en">A running festival finishing on the track of the Silesian Stadium – including Silesia 5 K RUN and Silesia 10 K RUN. Registration for 2027 is open.</p>
+        <ul class="chips" aria-label="Dystanse">
+          <li>42,195 km</li>
+          <li>50 km</li>
+          <li>21,097 km</li>
+          <li>Silesia 10 K RUN</li>
+          <li>Silesia 5 K RUN</li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-r" href="https://events.silesia.run/" rel="noopener"><span lang="pl">Zapisz się</span><span lang="en">Register</span></a>
+          <a class="btn btn-o" href="https://silesiamarathon.pl" rel="noopener">silesiamarathon.pl</a>
+        </div>
+      </article>
+
+      <!-- Kafelek poziomy 2 -->
+      <article class="ev-card">
+        <h3>Katowice Night Half Marathon &amp; Katowice Night 5 K RUN</h3>
+        <p lang="pl">Nocny półmaraton oraz nocny bieg na 5 km (Katowice Night 5 K RUN) w stolicy województwa. Zapisy na 2027 są otwarte.</p>
+        <p lang="en">Night half marathon and Katowice Night 5 K RUN in the regional capital. Registration for 2027 is open.</p>
+        <ul class="chips" aria-label="Dystanse">
+          <li>21,097 km</li>
+          <li>5 K RUN</li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-r" href="https://events.silesia.run/katonighthalfmarathon" rel="noopener"><span lang="pl">Zapisz się</span><span lang="en">Register</span></a>
+          <a class="btn btn-o" href="https://katonighthalfmarathon.pl/" rel="noopener">katonighthalfmarathon.pl</a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- KONTAKT -->
+  <!-- KONTAKT I DOKUMENTY -->
   <section class="t t-light t-con con reveal" id="kontakt" aria-labelledby="h-con">
     <span class="eyebrow"><span lang="pl">Dane formalne</span><span lang="en">Official Info</span></span>
     <h2 id="h-con"><span lang="pl">Kontakt</span><span lang="en">Contact</span></h2>
@@ -581,6 +644,35 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
       <a class="btn btn-ob" href="https://www.facebook.com/SilesiaMarathon" rel="noopener">Facebook</a>
       <a class="btn btn-ob" href="https://www.instagram.com/silesiamarathon/" rel="noopener">Instagram</a>
     </div>
+
+    <div class="docs" aria-label="Dokumenty fundacji">
+      <p class="docs-title" lang="pl">Dokumenty do pobrania</p>
+      <p class="docs-title" lang="en">Documents</p>
+      <ul class="doc-links">
+        <li>
+          <a href="dokumenty/statut-fundacji-silesia-marathon.pdf" target="_blank" rel="noopener">
+            <span lang="pl">Statut Fundacji (PDF)</span>
+            <span lang="en">Foundation Statute (PDF)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="dokumenty/sprawozdanie-finansowe-2025.pdf" target="_blank" rel="noopener">
+            <span lang="pl">Sprawozdanie finansowe (PDF)</span>
+            <span lang="en">Financial Report (PDF)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://silesiamarathon.pl/wp-content/uploads/2025/05/Polityka-Ochrony-Dzieci-i-Mlodziezy-Silesia-Marathon.pdf" target="_blank" rel="noopener">
+            <span lang="pl">Polityka ochrony dzieci i młodzieży (PDF)</span>
+            <span lang="en">Child Protection Policy (PDF)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
     <small>KRS 0001122701 • NIP 627 279 38 16 • REGON 529436251</small>
   </section>
 
