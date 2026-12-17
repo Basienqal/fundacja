@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pl" data-ui="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprawozdania i dokumenty – Fundacja Silesia Marathon</title>
+<meta name="theme-color" content="#0B0C10">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E30613; --red-bright: #FF2A36; --bg: #0B0C10;
+  --surface: #13151B; --surface-2: #1A1D26; --text-light: #F4F5F7;
+  --text-dim: #9FA5B2; --border-dark: rgba(255,255,255,0.1);
+  --display: "Barlow Condensed", sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --gutter: clamp(16px, 3vw, 36px); --max: 1120px; --r: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--body); color: var(--text-light);
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(227,6,19,0.16), transparent 42%),
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+html[data-ui="pl"] [lang="en"], html[data-ui="en"] [lang="pl"] { display: none !important; }
+a { color: inherit; }
+
+header.top {
+  max-width: var(--max); width: 100%; margin: 12px auto 0; padding: 0 var(--gutter);
+}
+.top .in {
+  background: rgba(19,21,27,0.78); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 999px;
+  padding: 0 14px 0 22px; display: flex; align-items: center; gap: 16px; height: 64px;
+}
+.brand {
+  display: flex; align-items: center; gap: 12px; text-decoration: none;
+  font-family: var(--display); font-weight: 800; font-size: 1.2rem;
+  text-transform: uppercase; margin-right: auto;
+}
+.brand img { height: 34px; width: auto; filter: brightness(0) invert(1); }
+.back-link {
+  text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--text-dim);
+  padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+  transition: all 0.2s;
+}
+.back-link:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.lang { display: flex; background: rgba(255,255,255,0.07); border-radius: 999px; padding: 3px; }
+.lang button {
+  all: unset; cursor: pointer; padding: 5px 12px; border-radius: 999px;
+  font-weight: 700; font-size: 0.8rem; color: var(--text-dim);
+}
+.lang button[aria-pressed="true"] { background: var(--red); color: #fff; }
+
+main { max-width: var(--max); width: 100%; margin: 0 auto; padding: 40px var(--gutter) 60px; flex: 1; }
+h1 {
+  font-family: var(--display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; margin: 0 0 10px;
+}
+.subtitle { color: var(--text-dim); margin: 0 0 32px; max-width: 60ch; }
+
+.section-title {
+  font-family: var(--display); font-size: 1.6rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em; color: #FF6B73;
+  margin: 32px 0 14px;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+.doc-card {
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border-dark);
+  border-radius: var(--r);
+  padding: 24px;
+  display: flex; flex-direction: column; gap: 10px;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.doc-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(227,6,19,0.55);
+  box-shadow: 0 18px 36px -16px rgba(0,0,0,0.75);
+}
+.doc-badge {
+  display: inline-flex; width: fit-content; align-items: center; gap: 6px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(227,6,19,0.16); color: #FF6B73; border: 1px solid rgba(227,6,19,0.35);
+}
+.doc-card h2 {
+  font-family: var(--display); font-size: 1.7rem; font-weight: 800;
+  text-transform: uppercase; line-height: 1.05; margin: 4px 0 0;
+}
+.doc-card p { color: var(--text-dim); font-size: 0.92rem; margin: 0; line-height: 1.45; }
+.doc-foot {
+  margin-top: auto; padding-top: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 0.88rem; color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.doc-card:hover .doc-foot span.arrow { color: var(--red-bright); transform: translateX(3px); }
+.arrow { transition: transform 0.2s; }
+
+footer {
+  max-width: var(--max); width: 100%; margin: 0 auto 32px;
+  padding: 18px var(--gutter) 0; border-top: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-dim); font-size: 0.85rem;
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Silesia Marathon" onerror="this.style.display='none'">
+      <span>Fundacja</span>
+    </a>
+    <a class="back-link" href="index.html">← <span lang="pl">Strona główna</span><span lang="en">Home</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="pl" aria-pressed="true">PL</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h1><span lang="pl">Sprawozdania i dokumenty</span><span lang="en">Reports &amp; Documents</span></h1>
+  <p class="subtitle">
+    <span lang="pl">Wszystkie sprawozdania finansowe, merytoryczne oraz dokumenty statutowe Fundacji Silesia Marathon w formacie PDF.</span>
+    <span lang="en">All financial reports, activity reports and statutory documents of Fundacja Silesia Marathon in PDF format.</span>
+  </p>
+
+  <h2 class="section-title"><span lang="pl">Sprawozdania</span><span lang="en">Reports</span></h2>
+  <div class="doc-grid">
+
+    <!-- SPRAWOZDANIE 2025 -->
+    <a class="doc-card" href="Sprawozdanie-2025.pdf" target="_blank" rel="noopener">
+      <span class="doc-badge">PDF • 2025</span>
+      <h2><span lang="pl">Sprawozdanie 2025</span><span lang="en">Report 2025</span></h2>
+      <p><span lang="pl">Sprawozdanie finansowe i z działalności fundacji za rok 2025.</span><span lang="en">Financial and activity report for 2025.</span></p>
+      <div class="doc-foot"><span><span lang="pl">Otwórz PDF</span><span lang="en">Open PDF</span></span><span class="arrow">↗</span></div>
+    </a>
+
+    <!-- SPRAWOZDANIE 2024 -->
+    <a class="doc-card" href="Sprawozdanie-2024.pdf" target="_blank" rel="noopener">
+      <span class="doc-badge">PDF • 2024</span>
+      <h2><span lang="pl">Sprawozdanie 2024</span><span lang="en">Report 2024</span></h2>
+      <p><span lang="pl">Sprawozdanie finansowe i z działalności fundacji za rok 2024.</span><span lang="en">Financial and activity report for 2024.</span></p>
+      <div class="doc-foot"><span><span lang="pl">Otwórz PDF</span><span lang="en">Open PDF</span></span><span class="arrow">↗</span></div>
+    </a>
+
+    <!-- ABY DODAĆ KOLEJNE: skopiuj jeden blok <a class="doc-card">...</a> powyżej i zmień rok oraz nazwę pliku -->
+
+  </div>
+
+  <h2 class="section-title"><span lang="pl">Dokumenty formalne</span><span lang="en">Official documents</span></h2>
+  <div class="doc-grid">
+
+    <a class="doc-card" href="Statut%20Fundacji%20Silesia%20Marathon.pdf" target="_blank" rel="noopener">
+      <span class="doc-badge">PDF</span>
+      <h2><span lang="pl">Statut Fundacji</span><span lang="en">Foundation Statute</span></h2>
+      <p><span lang="pl">Aktualny statut Fundacji Silesia Marathon.</span><span lang="en">Current statute of Fundacja Silesia Marathon.</span></p>
+      <div class="doc-foot"><span><span lang="pl">Otwórz PDF</span><span lang="en">Open PDF</span></span><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="doc-card" href="https://silesiamarathon.pl/wp-content/uploads/2025/05/Polityka-Ochrony-Dzieci-i-Mlodziezy-Silesia-Marathon.pdf" target="_blank" rel="noopener">
+      <span class="doc-badge">PDF</span>
+      <h2><span lang="pl">Polityka ochrony dzieci</span><span lang="en">Child protection policy</span></h2>
+      <p><span lang="pl">Standardy ochrony dzieci i młodzieży podczas naszych wydarzeń.</span><span lang="en">Standards for the protection of children and youth at our events.</span></p>
+      <div class="doc-foot"><span><span lang="pl">Otwórz PDF</span><span lang="en">Open PDF</span></span><span class="arrow">↗</span></div>
+    </a>
+
+  </div>
+</main>
+
+<footer>© <span class="yr">2026</span> Fundacja Silesia Marathon</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l) {
+    root.setAttribute('data-ui', l);
+    root.setAttribute('lang', l);
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l));
+    });
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'pl');
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+  });
+  document.querySelectorAll('.yr').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+})();
+</script>
+</body>
+</html>
