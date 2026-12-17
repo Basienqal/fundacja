@@ -150,6 +150,34 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
 
+/* Tile Images */
+.tile-media {
+  margin: 4px 0 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.15);
+}
+.t-light .tile-media {
+  border-color: var(--border-light);
+  background: rgba(18, 19, 22, 0.05);
+}
+.tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.t:hover .tile-media img,
+.ev-card:hover .tile-media img {
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-media img { transition: none; }
+}
+
 /* Floating Glass Header */
 header.top {
   position: sticky; top: 12px; z-index: 50;
@@ -369,6 +397,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
   border-color: rgba(227, 6, 19, 0.45);
   background: rgba(255, 255, 255, 0.055);
 }
+.ev-card .tile-media { margin: 0 0 14px; }
 .ev-card h3 { margin-bottom: 8px; color: #fff; }
 .ev-card p { color: var(--text-dim); font-size: 0.95rem; max-width: 64ch; }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 0; }
@@ -538,6 +567,9 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
   <section class="t t-red t-wnb reveal" id="wnb" aria-labelledby="h-wnb">
     <span class="eyebrow">#MoveYourWheels</span>
     <h2 id="h-wnb">Więcej niż Bieg</h2>
+    <figure class="tile-media">
+      <img src="img/wiecej-niz-bieg.jpg" alt="Biegacz i uczestnik na wózku wspólnie pokonujący trasę w akcji Więcej niż Bieg" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+    </figure>
     <p lang="pl">Biegacze „pożyczają nogi” osobom na wózkach i razem pokonują półmaraton. Bez rywalizacji, z medalem dla każdego.</p>
     <p lang="en">Runners “lend their legs” to people in wheelchairs and complete the half marathon together. No competition, a medal for everyone.</p>
     <ul class="pts" lang="pl">
@@ -555,10 +587,13 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
   <section class="t t-light t-swm reveal" id="swm" aria-labelledby="h-swm">
     <span class="eyebrow"><span lang="pl">Młode pokolenie</span><span lang="en">Youth Sports</span></span>
     <h2 id="h-swm">Szybciej, Wyżej, Mocniej!</h2>
+    <figure class="tile-media">
+      <img src="img/szybciej-wyzej-mocniej.jpg" alt="Dzieci biorące udział w biegu Szybciej, Wyżej, Mocniej na Stadionie Śląskim" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+    </figure>
     <p class="kick" lang="pl">Bieg dla uczniów szkół podstawowych</p>
     <p class="kick" lang="en">A run for primary-school pupils</p>
-    <p lang="pl">Piątek przed festiwalem biegowym należy do dzieci. W 2026 około 1000 uczniów z siedmiu miast pobiegło 1200 metrów na Superauto.pl Stadionie Śląskim.</p>
-    <p lang="en">The Friday before the running festival belongs to children. In 2026 around 1,000 pupils from seven cities ran 1,200 metres at the Superauto.pl Silesian Stadium.</p>
+    <p lang="pl">Piątek przed festiwalem biegowym należy do dzieci. W 2026 około 1000 uczniów z siedmiu miast pobiegło 1200 metrów na Stadionie Śląskim.</p>
+    <p lang="en">The Friday before the running festival belongs to children. In 2026 around 1,000 pupils from seven cities ran 1,200 metres at the Silesian Stadium.</p>
     <div class="btns"><a class="btn btn-ob" href="https://silesiamarathon.pl/szybciej-wyzej-mocniej-okolo-tysiac-mlodych-biegaczy-na-stadionie-slaskim/" rel="noopener"><span lang="pl">Zobacz relację</span><span lang="en">See the report</span></a></div>
   </section>
 
@@ -566,6 +601,9 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
   <section class="t t-glass t-vol reveal" id="wolontariat" aria-labelledby="h-vol">
     <span class="eyebrow"><span lang="pl">Wspólnota</span><span lang="en">Community</span></span>
     <h2 id="h-vol"><span lang="pl">Wolontariat</span><span lang="en">Volunteering</span></h2>
+    <figure class="tile-media">
+      <img src="img/wolontariat.jpg" alt="Zespół wolontariuszy Fundacji Silesia Marathon podczas wydarzenia" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+    </figure>
     <p style="color:var(--text-dim)" lang="pl">Każdy nasz bieg tworzą wolontariusze. Opiekuje się nimi własny zespół koordynatorów fundacji, a rozwój wolontariatu sportowego jest zapisany w naszym statucie.</p>
     <p style="color:var(--text-dim)" lang="en">Volunteers make every one of our races. They are looked after by the foundation's own team of coordinators, and developing sports volunteering is written into our statute.</p>
     <div class="btns"><a class="btn btn-r" href="https://silesiamarathon.pl/wolontariat/" rel="noopener"><span lang="pl">Zostań wolontariuszem</span><span lang="en">Become a volunteer</span></a></div>
@@ -579,7 +617,7 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
       <li><strong lang="pl">Sport dla każdego</strong><strong lang="en">Sport for everyone</strong><span lang="pl">dzieci, amatorzy, zawodowcy i seniorzy</span><span lang="en">children, amateurs, elite athletes and seniors</span></li>
       <li><strong lang="pl">Zdrowie</strong><strong lang="en">Health</strong><span lang="pl">zdrowy tryb życia i regularne badania</span><span lang="en">a healthy lifestyle and regular check-ups</span></li>
       <li><strong lang="pl">Włączanie</strong><strong lang="en">Inclusion</strong><span lang="pl">działania na rzecz osób z niepełnosprawnościami</span><span lang="en">work for people with disabilities</span></li>
-      <li><strong lang="pl">Wspólnota i wolontariat</strong><strong lang="en">Community and volunteering</strong><span lang="pl">współpraca ze szkołami, uczelniami i klubami biegowymi </span><span lang="en">cooperation with schools, universities and runnig clubs</span></li>
+      <li><strong lang="pl">Wspólnota i wolontariat</strong><strong lang="en">Community and volunteering</strong><span lang="pl">współpraca z nauką, kulturą, sportem, szkołami, uczelniami i klubami</span><span lang="en">cooperation with science, culture, sport, schools, universities and clubs</span></li>
       <li><strong lang="pl">Młodzi</strong><strong lang="en">Young people</strong><span lang="pl">zajęcia i zawody dla dzieci i młodzieży</span><span lang="en">classes and competitions for children and youth</span></li>
       <li><strong lang="pl">Bezpieczeństwo</strong><strong lang="en">Safety</strong><span lang="pl">atestowane trasy i ochrona dzieci i młodzieży</span><span lang="en">certified courses and child protection</span></li>
     </ul>
@@ -593,9 +631,12 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
     <div class="evs">
       <!-- Kafelek poziomy 1 -->
       <article class="ev-card">
+        <figure class="tile-media">
+          <img src="img/silesia-marathon.jpg" alt="Uczestnicy Silesia Marathon wbiegający na bieżnię Stadionu Śląskiego" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+        </figure>
         <h3>Silesia Marathon</h3>
-        <p lang="pl">Festiwal Biegowy z metą na bieżni Superauto.pl Stadionu Śląskiego – w ramach wydarzenia odbywają się m.in. Silesia 5 K RUN oraz Silesia 10 K RUN. Zapisy na 2027 trwają.</p>
-        <p lang="en">A running festival finishing on the track of the Superauto.pl Silesian Stadium – including Silesia 5 K RUN and Silesia 10 K RUN. Registration for 2027 is open.</p>
+        <p lang="pl">Festiwal Biegowy z metą na bieżni Stadionu Śląskiego – w ramach wydarzenia odbywają się m.in. Silesia 5 K RUN oraz Silesia 10 K RUN. Zapisy na 2027 trwają.</p>
+        <p lang="en">A running festival finishing on the track of the Silesian Stadium – including Silesia 5 K RUN and Silesia 10 K RUN. Registration for 2027 is open.</p>
         <ul class="chips" aria-label="Dystanse">
           <li>42,195 km</li>
           <li>50 km</li>
@@ -611,6 +652,9 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
 
       <!-- Kafelek poziomy 2 -->
       <article class="ev-card">
+        <figure class="tile-media">
+          <img src="img/katowice-night.jpg" alt="Nocny bieg ulicami Katowic podczas Katowice Night Half Marathon" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+        </figure>
         <h3>Katowice Night Half Marathon &amp; Katowice Night 5 K RUN</h3>
         <p lang="pl">Nocny półmaraton oraz nocny bieg na 5 km (Katowice Night 5 K RUN) w stolicy województwa. Zapisy na 2027 są otwarte.</p>
         <p lang="en">Night half marathon and Katowice Night 5 K RUN in the regional capital. Registration for 2027 is open.</p>
@@ -650,7 +694,7 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
       <p class="docs-title" lang="en">Documents</p>
       <ul class="doc-links">
         <li>
-          <a href="Statut%20Fundacji%20Silesia%20Marathon.pdf"" target="_blank" rel="noopener">
+          <a href="Statut%20Fundacji%20Silesia%20Marathon.pdf" target="_blank" rel="noopener">
             <span lang="pl">Statut Fundacji (PDF)</span>
             <span lang="en">Foundation Statute (PDF)</span>
             <span aria-hidden="true">↗</span>
