@@ -245,17 +245,23 @@ header.top {
   display: flex; align-items: center; gap: 20px; height: 64px;
   box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
 }
+.brand-wrap {
+  display: flex; align-items: center; gap: 12px; margin-right: auto;
+}
 .brand {
   display: flex; align-items: center; gap: 12px; text-decoration: none;
   font-family: var(--display); font-weight: 800; font-size: 1.2rem;
-  letter-spacing: 0.04em; text-transform: uppercase; color: #fff; margin-right: auto;
+  letter-spacing: 0.04em; text-transform: uppercase; color: #fff;
 }
 .brand img { height: 34px; width: auto; display: block; filter: brightness(0) invert(1); }
 .brand .fallback-logo { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: #fff; }
-.brand span.tag {
-  font-size: 0.85rem; color: #FF6B73;
+.brand-tag {
+  font-family: var(--display); font-weight: 800; font-size: 0.85rem;
+  letter-spacing: 0.04em; text-transform: uppercase; color: #FF6B73;
   border-left: 1px solid rgba(255, 255, 255, 0.2); padding-left: 12px;
+  text-decoration: none; transition: color 0.2s;
 }
+.brand-tag:hover { color: #fff; }
 .top nav ul { display: flex; gap: 6px; }
 .top nav a {
   text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--text-dim);
@@ -276,7 +282,7 @@ header.top {
 
 @media (max-width: 860px) {
   .top nav { display: none; }
-  .brand span.tag { display: none !important; }
+  .brand-tag { display: none !important; }
 }
 
 /* Main Bento Grid */
@@ -545,12 +551,16 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
 
 <header class="top">
   <div class="in">
-    <a class="brand" href="#main" aria-label="Fundacja Silesia Marathon">
-      <img src="logo.png" alt="Silesia Marathon" width="226" height="48" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
-      <span class="fallback-logo" style="display:none">SILESIA MARATHON</span>
-      <span class="tag" lang="pl">Fundacja</span>
-      <span class="tag" lang="en">Foundation</span>
-    </a>
+    <div class="brand-wrap">
+      <a class="brand" href="#" aria-label="Silesia Marathon">
+        <img src="logo.png" alt="Silesia Marathon" width="226" height="48" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+        <span class="fallback-logo" style="display:none">SILESIA MARATHON</span>
+      </a>
+      <a class="brand-tag" href="sprawozdania.html">
+        <span lang="pl">Fundacja</span>
+        <span lang="en">Foundation</span>
+      </a>
+    </div>
     <nav aria-label="Nawigacja">
       <ul>
         <li><a href="#wnb"><span lang="pl">Społeczność</span><span lang="en">Community</span></a></li>
