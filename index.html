@@ -138,7 +138,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
 
-/* Zdjęcia jako pełne tło kafelków + gradient */
+/* Zdjęcia jako pełne tło kafelków + gradient od dołu */
 .has-bg {
   position: relative;
   overflow: hidden;
@@ -163,11 +163,28 @@ ul { margin: 0; padding: 0; list-style: none; }
   z-index: -1;
   pointer-events: none;
 }
+
+/* Przesunięcie treści na dół kafelków ze zdjęciami */
+.t-wnb, .t-swm, .t-vol {
+  justify-content: flex-end;
+  padding-top: 130px;
+}
+.t-wnb .btns, .t-swm .btns, .t-vol .btns {
+  margin-top: 12px;
+  padding-top: 0;
+}
+.t-wnb p, .t-swm p, .t-vol p {
+  margin-bottom: 0.4em;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+/* Lżejsze gradienty u góry, mocniejsze u dołu pod tekstem */
 .t-red.has-bg::before {
-  background: linear-gradient(175deg, rgba(184, 4, 14, 0.58) 0%, rgba(145, 0, 10, 0.88) 58%, rgba(110, 0, 8, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(184, 4, 14, 0.1) 0%, rgba(155, 0, 10, 0.55) 48%, rgba(110, 0, 8, 0.95) 100%);
 }
 .t-glass.has-bg::before {
-  background: linear-gradient(175deg, rgba(15, 17, 23, 0.52) 0%, rgba(15, 17, 23, 0.86) 58%, rgba(11, 12, 16, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(15, 17, 23, 0.1) 0%, rgba(15, 17, 23, 0.52) 48%, rgba(11, 12, 16, 0.96) 100%);
 }
 .t-swm.has-bg {
   color: #fff;
@@ -175,13 +192,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 .t-swm.has-bg::before {
-  background: linear-gradient(175deg, rgba(18, 21, 28, 0.48) 0%, rgba(18, 21, 28, 0.84) 55%, rgba(11, 12, 16, 0.95) 100%);
+  background: linear-gradient(180deg, rgba(18, 21, 28, 0.1) 0%, rgba(18, 21, 28, 0.55) 48%, rgba(11, 12, 16, 0.96) 100%);
 }
-.t-swm.has-bg .kick { color: #FF8A91; }
 .t-swm.has-bg p { color: rgba(244, 245, 247, 0.92); }
 .t-swm.has-bg .btn-ob {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
   color: #fff;
   backdrop-filter: blur(6px);
 }
@@ -278,7 +294,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
   .t:hover { transform: translateY(-3px); }
 }
 
-.t h2 { margin-bottom: 12px; }
+.t h2 { margin-bottom: 8px; }
 
 /* Card Themes */
 .t-dark {
@@ -305,9 +321,6 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
   color: var(--text-light);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
-
-.kick { font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; letter-spacing: 0.02em; }
-.t-red .kick { color: rgba(255, 255, 255, 0.9); }
 
 /* Hero Intro Tile */
 .t-intro {
@@ -373,20 +386,12 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
 .stats span { display: block; font-size: 0.8rem; color: var(--text-dim); line-height: 1.35; margin-top: 5px; }
 
 /* Grid Placement */
-.t-wnb { grid-column: 8 / 13; min-height: 290px; }
-.t-swm { grid-column: 8 / 13; min-height: 270px; }
-.t-vol { grid-column: 1 / 6; min-height: 300px; }
+.t-wnb { grid-column: 8 / 13; min-height: 300px; }
+.t-swm { grid-column: 8 / 13; min-height: 300px; }
+.t-vol { grid-column: 1 / 6; min-height: 320px; }
 .t-val { grid-column: 6 / 13; }
 .t-ev  { grid-column: 1 / 8; }
 .t-con { grid-column: 8 / 13; }
-
-/* Bullet points */
-.t ul.pts { margin: 8px 0 0; }
-.t ul.pts li { position: relative; padding-left: 18px; margin-bottom: 8px; font-size: 0.96rem; }
-.t ul.pts li::before {
-  content: ""; position: absolute; left: 0; top: 0.62em;
-  width: 7px; height: 7px; border-radius: 50%; background: #fff;
-}
 
 /* Values list */
 .vals li {
@@ -588,40 +593,30 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
     </ul>
   </section>
 
-  <!-- WIĘCEJ NIŻ BIEG (ZDJĘCIE JAKO TŁO) -->
+  <!-- WIĘCEJ NIŻ BIEG (TEKST NA DOLE, SKRÓCONY) -->
   <section class="t t-red t-wnb has-bg reveal" id="wnb" aria-labelledby="h-wnb">
     <img class="bg-img" src="img/wiecej-niz-bieg.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.style.display='none'">
     <h2 id="h-wnb">Więcej niż Bieg</h2>
-    <p lang="pl">Biegacze „pożyczają nogi” osobom na wózkach i razem pokonują półmaraton. Bez rywalizacji, z medalem dla każdego.</p>
-    <p lang="en">Runners “lend their legs” to people in wheelchairs and complete the half marathon together. No competition, a medal for everyone.</p>
-    <ul class="pts" lang="pl">
-      <li>Start w 2019 roku: 20 par na trasie.</li>
-      <li>W 2026 osoby z niepełnosprawnościami startują bezpłatnie.</li>
-    </ul>
-    <ul class="pts" lang="en">
-      <li>Launched in 2019 with 20 pairs on the course.</li>
-      <li>In 2026 participants with disabilities run free of charge.</li>
-    </ul>
+    <p lang="pl">Biegacze „pożyczają nogi” osobom na wózkach i wspólnie pokonują półmaraton.</p>
+    <p lang="en">Runners “lend their legs” to people in wheelchairs and finish the half marathon together.</p>
     <div class="btns"><a class="btn btn-w" href="https://silesiamarathon.pl/wiecej-niz-bieg-razem-mozemy-wiecej/" rel="noopener"><span lang="pl">Poznaj historie</span><span lang="en">Read the stories</span></a></div>
   </section>
 
-  <!-- SZYBCIEJ WYŻEJ MOCNIEJ (ZDJĘCIE JAKO TŁO) -->
+  <!-- SZYBCIEJ WYŻEJ MOCNIEJ (TEKST NA DOLE, SKRÓCONY) -->
   <section class="t t-light t-swm has-bg reveal" id="swm" aria-labelledby="h-swm">
     <img class="bg-img" src="img/szybciej-wyzej-mocniej.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.style.display='none'">
     <h2 id="h-swm">Szybciej, Wyżej, Mocniej!</h2>
-    <p class="kick" lang="pl">Bieg dla uczniów szkół podstawowych</p>
-    <p class="kick" lang="en">A run for primary-school pupils</p>
-    <p lang="pl">Piątek przed festiwalem biegowym należy do dzieci. W 2026 około 1000 uczniów z siedmiu miast pobiegło 1200 metrów na Stadionie Śląskim.</p>
-    <p lang="en">The Friday before the running festival belongs to children. In 2026 around 1,000 pupils from seven cities ran 1,200 metres at the Silesian Stadium.</p>
+    <p lang="pl">Bieg dla uczniów szkół podstawowych na bieżni Stadionu Śląskiego.</p>
+    <p lang="en">A run for primary-school pupils on the track of the Silesian Stadium.</p>
     <div class="btns"><a class="btn btn-ob" href="https://silesiamarathon.pl/szybciej-wyzej-mocniej-okolo-tysiac-mlodych-biegaczy-na-stadionie-slaskim/" rel="noopener"><span lang="pl">Zobacz relację</span><span lang="en">See the report</span></a></div>
   </section>
 
-  <!-- WOLONTARIAT (ZDJĘCIE JAKO TŁO) -->
+  <!-- WOLONTARIAT (TEKST NA DOLE, SKRÓCONY) -->
   <section class="t t-glass t-vol has-bg reveal" id="wolontariat" aria-labelledby="h-vol">
     <img class="bg-img" src="img/wolontariat.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.style.display='none'">
     <h2 id="h-vol"><span lang="pl">Wolontariat</span><span lang="en">Volunteering</span></h2>
-    <p style="color:rgba(244,245,247,0.9)" lang="pl">Każdy nasz bieg tworzą wolontariusze. Opiekuje się nimi własny zespół koordynatorów fundacji, a rozwój wolontariatu sportowego jest zapisany w naszym statucie.</p>
-    <p style="color:rgba(244,245,247,0.9)" lang="en">Volunteers make every one of our races. They are looked after by the foundation's own team of coordinators, and developing sports volunteering is written into our statute.</p>
+    <p style="color:rgba(244,245,247,0.92)" lang="pl">Dołącz do zespołu, który tworzy każdy nasz bieg.</p>
+    <p style="color:rgba(244,245,247,0.92)" lang="en">Join the team that makes every one of our races happen.</p>
     <div class="btns"><a class="btn btn-r" href="https://silesiamarathon.pl/wolontariat/" rel="noopener"><span lang="pl">Zostań wolontariuszem</span><span lang="en">Become a volunteer</span></a></div>
   </section>
 
