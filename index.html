@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="pl" href="https://dotestowania.com.pl/?lang=pl">
 <link rel="alternate" hreflang="en" href="https://dotestowania.com.pl/?lang=en">
 <meta property="og:url" content="https://dotestowania.com.pl/">
-<meta name="theme-color" content="#0B0C10">
+<meta name="theme-color" content="#07080B">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,22 +35,22 @@
   --red: #E30613;
   --red-bright: #FF2A36;
   --red-dk: #B3040E;
-  --bg: #0B0C10;
-  --surface: #13151B;
-  --surface-2: #1A1D26;
+  --bg: #07080B;
+  --surface: #12141A;
+  --surface-2: #191C24;
   --ink: #121316;
   --white: #FFFFFF;
   --text-light: #F4F5F7;
   --text-dim: #A6ACB9;
   --muted: #585D69;
-  --border-dark: rgba(255, 255, 255, 0.1);
+  --border-dark: rgba(255, 255, 255, 0.11);
   --border-light: rgba(18, 19, 22, 0.12);
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --gutter: clamp(16px, 3vw, 36px);
   --max: 1344px;
   --gap: 18px;
-  --r: 24px;
+  --r: 16px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -63,11 +63,9 @@ body {
   color: var(--text-light);
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 15% 0%, rgba(227, 6, 19, 0.16), transparent 42%),
-    radial-gradient(circle at 88% 28%, rgba(255, 255, 255, 0.04), transparent 36%),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    radial-gradient(circle at 12% 8%, rgba(227, 6, 19, 0.24), transparent 40%),
+    radial-gradient(circle at 90% 18%, rgba(255, 42, 54, 0.10), transparent 36%),
+    radial-gradient(circle at 50% 100%, rgba(227, 6, 19, 0.12), transparent 45%);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -92,8 +90,8 @@ h1, h2, h3 {
   line-height: 0.96;
   margin: 0;
 }
-h1 { font-size: clamp(3rem, 6.2vw, 5.4rem); }
-h2 { font-size: clamp(2.1rem, 3.6vw, 2.4rem); }
+h1 { font-size: clamp(3.1rem, 6.4vw, 5.6rem); }
+h2 { font-size: clamp(2.1rem, 3.6vw, 2.5rem); }
 h3 { font-size: 1.75rem; }
 p { margin: 0 0 0.9em; }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -230,13 +228,13 @@ header.top {
   max-width: var(--max); margin: 12px auto 0; padding: 0 var(--gutter);
 }
 .top .in {
-  background: rgba(19, 21, 27, 0.84);
+  background: rgba(14, 16, 22, 0.86);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  padding: 0 14px 0 22px;
-  display: flex; align-items: center; gap: 20px; height: 64px;
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+  padding: 0 12px 0 22px;
+  display: flex; align-items: center; gap: 14px; height: 64px;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75);
 }
 .brand-wrap {
   display: flex; align-items: center; gap: 12px; margin-right: auto;
@@ -255,12 +253,14 @@ header.top {
   text-decoration: none; transition: color 0.2s;
 }
 .brand-tag:hover { color: #fff; }
-.top nav ul { display: flex; gap: 6px; }
+.top nav ul { display: flex; gap: 4px; }
 .top nav a {
-  text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--text-dim);
-  padding: 8px 14px; border-radius: 999px; transition: color 0.2s, background 0.2s;
+  text-decoration: none; font-weight: 600; font-size: 0.88rem; color: var(--text-dim);
+  padding: 8px 12px; border-radius: 999px; transition: color 0.2s, background 0.2s;
 }
 .top nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+.nav-cta { padding: 9px 18px; font-size: 0.96rem; white-space: nowrap; }
 
 .lang {
   display: flex; background: rgba(255, 255, 255, 0.07);
@@ -273,9 +273,12 @@ header.top {
 .lang button[aria-pressed="true"] { background: var(--red); color: #fff; box-shadow: 0 2px 10px rgba(227, 6, 19, 0.5); }
 .lang button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .top nav { display: none; }
   .brand-tag { display: none !important; }
+}
+@media (max-width: 600px) {
+  .nav-cta { display: none; }
 }
 
 /* Main Bento Grid */
@@ -325,19 +328,20 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
 .t-intro {
   grid-column: 1 / 8; grid-row: 1 / 3;
   background:
-    radial-gradient(circle at 92% 14%, rgba(227, 6, 19, 0.28), transparent 48%),
-    linear-gradient(165deg, #1B1E28 0%, #111319 100%);
+    radial-gradient(circle at 92% 14%, rgba(227, 6, 19, 0.30), transparent 48%),
+    linear-gradient(165deg, #1A1D27 0%, #0E1016 100%);
 }
 .t-intro h1 .y {
-  background: linear-gradient(135deg, #FF4D58 0%, #E30613 100%);
+  font-style: italic;
+  background: linear-gradient(135deg, #FF5A64 0%, #E30613 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 .t-intro .lead {
-  font-size: 1.15rem; line-height: 1.58; color: #E2E5EC;
-  max-width: 50ch; margin: 20px 0 0; position: relative; z-index: 1;
+  font-size: 1.14rem; line-height: 1.56; color: #E2E5EC;
+  max-width: 48ch; margin: 20px 0 0; position: relative; z-index: 1;
 }
 .t-intro .aim {
-  color: var(--text-dim); font-size: 0.9rem; max-width: 54ch;
+  color: var(--text-dim); font-size: 0.9rem; max-width: 52ch;
   margin-top: 14px; padding-left: 12px; border-left: 2px solid var(--red);
   position: relative; z-index: 1;
 }
@@ -375,15 +379,46 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
   position: relative; z-index: 1;
 }
 .stats li {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px; padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 2px solid var(--red);
+  border-radius: 12px; padding: 12px 14px;
 }
 .stats b {
-  display: block; font-family: var(--display); font-size: 2rem; font-weight: 800;
-  line-height: 1; color: #fff;
+  display: block; font-family: var(--display); font-size: clamp(2rem, 2.8vw, 2.6rem); font-weight: 800;
+  line-height: 1; color: #fff; letter-spacing: -0.02em;
 }
 .stats span { display: block; font-size: 0.8rem; color: var(--text-dim); line-height: 1.35; margin-top: 5px; }
+
+/* Marquee Manifest */
+.marquee {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  border-radius: var(--r);
+  border: 1px solid rgba(255, 42, 54, 0.28);
+  background: linear-gradient(90deg, rgba(227, 6, 19, 0.14), rgba(18, 20, 26, 0.9), rgba(227, 6, 19, 0.14));
+  padding: 13px 0;
+  white-space: nowrap;
+  position: relative;
+}
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track .dot { color: var(--red-bright); }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
 
 /* Grid Placement */
 .t-wnb { grid-column: 8 / 13; min-height: 315px; }
@@ -392,30 +427,31 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
 .t-val { grid-column: 6 / 13; }
 .t-ev  { grid-column: 1 / 8; }
 .t-con { grid-column: 8 / 13; }
+.t-faq { grid-column: 1 / -1; }
 
-/* Values list */
+/* Values list (dark theme) */
 .vals li {
-  display: grid; grid-template-columns: minmax(150px, 0.52fr) 1fr; gap: 4px 18px;
-  padding: 11px 0; border-top: 1px solid var(--border-light); align-items: baseline;
+  display: grid; grid-template-columns: minmax(160px, 0.52fr) 1fr; gap: 4px 18px;
+  padding: 11px 0; border-top: 1px solid var(--border-dark); align-items: baseline;
 }
-.vals li:first-child { border-top: 2px solid var(--ink); }
+.vals li:first-child { border-top: 2px solid var(--red-bright); }
 .vals strong {
   font-family: var(--display); font-size: 1.35rem; font-weight: 800;
-  text-transform: uppercase; color: var(--red-dk); line-height: 1.1;
+  text-transform: uppercase; color: #FF6B73; line-height: 1.1;
 }
-.vals span { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.vals span { color: var(--text-dim); font-size: 0.95rem; line-height: 1.45; }
 .t-val .more {
   margin-top: auto;
   padding-top: 14px;
   margin-bottom: 0;
   font-size: 0.92rem;
 }
-.more a {
+.t-val .more a {
   display: inline-flex; align-items: center; gap: 6px;
-  font-weight: 700; color: var(--ink); text-decoration: none;
-  border-bottom: 2px solid var(--red); padding-bottom: 2px;
+  font-weight: 700; color: #fff; text-decoration: none;
+  border-bottom: 2px solid var(--red-bright); padding-bottom: 2px;
 }
-.more a:hover { color: var(--red-dk); }
+.t-val .more a:hover { color: #FF6B73; }
 
 /* Events Filter + Stacked Horizontal Tiles */
 .ev-head {
@@ -457,7 +493,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
 .ev-card {
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 18px;
+  border-radius: 14px;
   padding: 26px 26px 24px;
   display: flex;
   flex-direction: column;
@@ -539,11 +575,49 @@ main { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 24px; 
   color: var(--muted); font-size: 0.82rem; line-height: 1.45;
 }
 
+/* FAQ Accordion */
+.faq-list { margin-top: 10px; }
+.faq-item {
+  border-top: 1px solid var(--border-dark);
+  padding: 15px 0;
+}
+.faq-item:last-of-type { border-bottom: 1px solid var(--border-dark); }
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.32rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  color: var(--red-bright);
+  font-size: 1.65rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item p {
+  margin: 10px 0 0;
+  color: var(--text-dim);
+  max-width: 72ch;
+  font-size: 0.96rem;
+}
+
 /* Native Story Dialog */
 dialog.story-modal {
   width: min(560px, calc(100vw - 28px));
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 22px;
+  border-radius: 18px;
   padding: 28px;
   background: linear-gradient(165deg, #1C1F29 0%, #101218 100%);
   color: var(--text-light);
@@ -609,7 +683,7 @@ dialog.story-modal::backdrop {
 /* Responsive Breakpoints */
 @media (max-width: 1040px) {
   .grid { grid-template-columns: 1fr 1fr; }
-  .t-intro, .t-vol, .t-val, .t-ev, .t-con { grid-column: 1 / -1; grid-row: auto; }
+  .t-intro, .t-vol, .t-val, .t-ev, .t-con, .t-faq, .marquee { grid-column: 1 / -1; grid-row: auto; }
   .t-wnb, .t-swm { grid-column: auto; }
   .course { width: 42%; opacity: 0.6; }
 }
@@ -634,8 +708,8 @@ html.reveal-ready .reveal.is-in {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .course .line, .course .finish-pulse { animation: none; stroke-dashoffset: 0; }
-  .has-bg > .bg-img, .btn, .t { transition: none; }
+  .course .line, .course .finish-pulse, .marquee-track { animation: none; stroke-dashoffset: 0; }
+  .has-bg > .bg-img, .btn, .t, .faq-item summary::after { transition: none; }
   html.reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
 }
 
@@ -673,9 +747,14 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
         <li><a href="#wnb"><span data-lang="pl">Społeczność</span><span data-lang="en">Community</span></a></li>
         <li><a href="#wartosci"><span data-lang="pl">Wartości</span><span data-lang="en">Values</span></a></li>
         <li><a href="#wydarzenia"><span data-lang="pl">Wydarzenia</span><span data-lang="en">Events</span></a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#kontakt"><span data-lang="pl">Kontakt</span><span data-lang="en">Contact</span></a></li>
       </ul>
     </nav>
+    <a class="btn btn-r nav-cta" href="https://events.silesia.run/" target="_blank" rel="noopener noreferrer">
+      <span data-lang="pl">Zapisz się</span>
+      <span data-lang="en">Register</span>
+    </a>
     <div class="lang" role="group" aria-label="Język / Language">
       <button type="button" data-set="pl" aria-pressed="true">PL</button>
       <button type="button" data-set="en" aria-pressed="false">EN</button>
@@ -708,10 +787,10 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
       <span data-lang="pl">Sport, który <span class="y">łączy</span></span>
       <span data-lang="en">Sport that <span class="y">connects</span></span>
     </h1>
-    <p class="lead" data-lang="pl">Fundacja Silesia Marathon organizuje Silesia Marathon (w tym Silesia 5 K RUN i Silesia 10 K RUN), Katowice Night Half Marathon oraz Katowice Night 5 K RUN. Aktywnie wspieramy dzieci i młodzież w rozwijaniu sportowych pasji, przełamujemy bariery, włączając osoby z niepełnosprawnościami w życie sportowe, oraz budujemy i kształcimy społeczność wolontariuszy.</p>
-    <p class="lead" data-lang="en">Fundacja Silesia Marathon organises Silesia Marathon (including Silesia 5 K RUN and Silesia 10 K RUN), Katowice Night Half Marathon and Katowice Night 5 K RUN. We actively support children and youth in developing their passion for sport, break down barriers by including people with disabilities, and build and train a strong community of volunteers.</p>
-    <p class="aim" data-lang="pl">Cel statutowy: propagowanie, krzewienie i upowszechnianie kultury fizycznej, zdrowia i sportu.</p>
-    <p class="aim" data-lang="en">Statutory aim: to promote and spread physical culture, health and sport.</p>
+    <p class="lead" data-lang="pl">Biegi uliczne, nocny półmaraton w Katowicach, wolontariat i realne włączanie dzieci oraz osób z niepełnosprawnościami. Jeden rytm, wspólna meta.</p>
+    <p class="lead" data-lang="en">Road races, a night half marathon in Katowice, volunteering and real inclusion for children and people with disabilities. One rhythm, one finish line.</p>
+    <p class="aim" data-lang="pl">Cel statutowy: propagowanie, krzewienie i upowszechnianie kultury fizycznej, zdrowia i sportu (Silesia Marathon, 5 K / 10 K RUN, Katowice Night Half Marathon &amp; 5 K RUN).</p>
+    <p class="aim" data-lang="en">Statutory aim: to promote and spread physical culture, health and sport (Silesia Marathon, 5 K / 10 K RUN, Katowice Night Half Marathon &amp; 5 K RUN).</p>
     <div class="btns">
       <a class="btn btn-r" href="https://events.silesia.run/" target="_blank" rel="noopener noreferrer"><span data-lang="pl">Zapisz się na bieg</span><span data-lang="en">Register for a race</span></a>
       <a class="btn btn-o" href="#wolontariat"><span data-lang="pl">Zostań wolontariuszem</span><span data-lang="en">Become a volunteer</span></a>
@@ -751,6 +830,24 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
     <div class="btns"><a class="btn btn-ob" href="https://silesiamarathon.pl/szybciej-wyzej-mocniej-okolo-tysiac-mlodych-biegaczy-na-stadionie-slaskim/" target="_blank" rel="noopener noreferrer"><span data-lang="pl">Zobacz relację</span><span data-lang="en">See the report</span></a></div>
   </section>
 
+  <!-- MANIFEST / MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Sport, który łączy</span><span class="dot">•</span>
+      <span>Katowice Night Half Marathon</span><span class="dot">•</span>
+      <span>42,195 km</span><span class="dot">•</span>
+      <span>21,0975 km</span><span class="dot">•</span>
+      <span>10 K &amp; 5 K RUN</span><span class="dot">•</span>
+      <span>Razem na mecie</span><span class="dot">•</span>
+      <span>Sport, który łączy</span><span class="dot">•</span>
+      <span>Katowice Night Half Marathon</span><span class="dot">•</span>
+      <span>42,195 km</span><span class="dot">•</span>
+      <span>21,0975 km</span><span class="dot">•</span>
+      <span>10 K &amp; 5 K RUN</span><span class="dot">•</span>
+      <span>Razem na mecie</span><span class="dot">•</span>
+    </div>
+  </div>
+
   <!-- WOLONTARIAT -->
   <section class="t t-glass t-vol has-bg reveal" id="wolontariat" aria-labelledby="h-vol">
     <img class="bg-img" src="img/wolontariat.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.style.display='none'">
@@ -761,7 +858,7 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
   </section>
 
   <!-- WARTOŚCI -->
-  <section class="t t-light t-val reveal" id="wartosci" aria-labelledby="h-val">
+  <section class="t t-dark t-val reveal" id="wartosci" aria-labelledby="h-val">
     <h2 id="h-val"><span data-lang="pl">Nasze wartości</span><span data-lang="en">Our values</span></h2>
     <ul class="vals">
       <li><strong data-lang="pl">Sport dla każdego</strong><strong data-lang="en">Sport for everyone</strong><span data-lang="pl">dzieci, amatorzy, zawodowcy i seniorzy</span><span data-lang="en">children, amateurs, elite athletes and seniors</span></li>
@@ -877,6 +974,48 @@ footer p { margin: 0; max-width: 82ch; line-height: 1.5; }
     </div>
 
     <small>KRS 0001122701 • NIP 627 279 38 16 • REGON 529436251</small>
+  </section>
+
+  <!-- FAQ -->
+  <section class="t t-dark t-faq reveal" id="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">
+      <span data-lang="pl">Najczęstsze pytania</span>
+      <span data-lang="en">Frequently asked questions</span>
+    </h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>
+          <span data-lang="pl">Na czym polega projekt „Więcej niż Bieg”?</span>
+          <span data-lang="en">What is the “More Than a Run” project?</span>
+        </summary>
+        <p data-lang="pl">To projekt włączający, w którym biegacze wspólnie z osobami z niepełnosprawnością ruchową pokonują dystans półmaratonu i przekraczają linię mety jako jeden zespół.</p>
+        <p data-lang="en">An inclusion project where runners team up with people with mobility disabilities to complete the half marathon and cross the finish line together.</p>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span data-lang="pl">Szybciej, Wyżej, Mocniej! – co to za akcja?</span>
+          <span data-lang="en">Faster, Higher, Stronger! – what is this initiative?</span>
+        </summary>
+        <p data-lang="pl">To bieg i sportowa inicjatywa dla uczniów szkół podstawowych, odbywająca się na bieżni Stadionu Śląskiego. Jej celem jest popularyzacja ruchu i rozwijanie sportowych pasji wśród dzieci i młodzieży.</p>
+        <p data-lang="en">A run and sports initiative for primary-school pupils held on the track of the Silesian Stadium, aimed at promoting physical activity and youth sport.</p>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span data-lang="pl">Jak dołączyć do wolontariatu Fundacji?</span>
+          <span data-lang="en">How can I join the Foundation's volunteer team?</span>
+        </summary>
+        <p data-lang="pl">Wystarczy przejść do sekcji Wolontariat i wypełnić zgłoszenie – zapraszamy zarówno osoby indywidualne, jak i szkoły, uczelnie oraz kluby.</p>
+        <p data-lang="en">Head to the Volunteering section to submit an application – we welcome individuals as well as schools, universities and clubs.</p>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span data-lang="pl">Jak zapisać się na Silesia Marathon lub Katowice Night?</span>
+          <span data-lang="en">How do I register for Silesia Marathon or Katowice Night?</span>
+        </summary>
+        <p data-lang="pl">Zapisy na wszystkie dystanse (5 km, 10 km, 21 km, 42 km oraz biegi towarzyszące) odbywają się przez system events.silesia.run oraz dedykowane strony wydarzeń.</p>
+        <p data-lang="en">Registration for all distances (5K, 10K, 21K, 42K and side events) is available via events.silesia.run and the dedicated event pages.</p>
+      </details>
+    </div>
   </section>
 
 </div>
